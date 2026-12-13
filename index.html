@@ -8,12 +8,42 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%;
-    background: linear-gradient(160deg, #1b1830 0%, #221c3a 45%, #251a30 100%);
+    background: linear-gradient(160deg, #1b1830 0%, #221c3a 45%, #2b1a35 100%);
+    background-size: 160% 160%;
+    animation: bgshift 24s ease-in-out infinite;
     color: #ECE8FF;
     font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Pretendard', sans-serif;
     overflow: hidden;
+    position: relative;
   }
+  @keyframes bgshift {
+    0%   { background-position: 0% 0%; }
+    50%  { background-position: 100% 60%; }
+    100% { background-position: 0% 0%; }
+  }
+
+  /* 은은한 별/보케 장식 */
+  .deco {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .deco.d1 { width: 6px; height: 6px; background:#FFD9EC; top: 6%; left: 12%; box-shadow: 0 0 8px 2px rgba(255,217,236,0.6); }
+  .deco.d2 { width: 4px; height: 4px; background:#C9B8FF; top: 14%; left: 78%; box-shadow: 0 0 8px 2px rgba(201,184,255,0.6); }
+  .deco.d3 { width: 5px; height: 5px; background:#A8E6CF; top: 3%; left: 48%; box-shadow: 0 0 8px 2px rgba(168,230,207,0.5); }
+  .deco.blob {
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(201,184,255,0.18), transparent 70%);
+    filter: blur(18px);
+    top: -60px; right: -60px;
+  }
+
   .dashboard {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     width: 100vw;
@@ -22,26 +52,28 @@
     gap: 14px;
   }
   .card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.09);
     border-radius: 24px;
     padding: 16px 20px;
     backdrop-filter: blur(6px);
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.02) inset;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.02) inset,
+      0 8px 24px -10px rgba(0,0,0,0.45);
   }
 
   /* ===== 상단: 시계 + 날짜 ===== */
   .clock-card {
     text-align: center;
     flex: 0 0 auto;
-    background: linear-gradient(135deg, rgba(201,184,255,0.18), rgba(255,184,217,0.12));
+    background: linear-gradient(135deg, rgba(201,184,255,0.20), rgba(255,184,217,0.13));
   }
   .clock-time {
     font-size: 58px;
     font-weight: 800;
     letter-spacing: 2px;
     color: #FFD9EC;
-    text-shadow: 0 0 18px rgba(255,184,217,0.35);
+    text-shadow: 0 0 20px rgba(255,184,217,0.45);
   }
   .clock-date {
     margin-top: 4px;
@@ -54,23 +86,46 @@
   .weather-card {
     flex: 0 0 auto;
     display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(168,230,207,0.17), rgba(201,184,255,0.11));
+  }
+  .weather-top {
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(135deg, rgba(168,230,207,0.16), rgba(201,184,255,0.10));
   }
   .weather-left { display:flex; align-items:center; gap:10px; }
-  .weather-icon { width: 54px; height: 54px; }
-  .weather-temp { font-size: 30px; font-weight: 800; color: #A8E6CF; }
+  .weather-icon { width: 56px; height: 56px; filter: drop-shadow(0 0 10px rgba(168,230,207,0.4)); }
+  .weather-temp { font-size: 30px; font-weight: 800; color: #A8E6CF; text-shadow: 0 0 14px rgba(168,230,207,0.35); }
   .weather-desc { font-size: 13px; color: #CFE9DD; margin-top: 2px;}
   .weather-right { text-align: right; font-size: 12px; color: #BDB3E6; line-height: 1.5; }
   .weather-loc { font-size: 13px; font-weight: 700; color: #FFD9EC; }
+
+  .weather-hourly {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255,255,255,0.10);
+  }
+  .hour-item {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .hour-time { font-size: 11px; color: #BDB3E6; font-weight: 600; }
+  .hour-icon { width: 30px; height: 30px; filter: drop-shadow(0 0 6px rgba(201,184,255,0.35)); }
+  .hour-temp { font-size: 13px; font-weight: 700; color: #ECE8FF; }
 
   /* ===== 캘린더 ===== */
   .calendar-card {
     flex: 1.5 1 auto;
     overflow: hidden;
     padding: 10px;
-    background: rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.045);
   }
   .calendar-card iframe {
     width: 100%; height: 100%;
@@ -93,7 +148,7 @@
   .tasks-card {
     flex: 1 1 auto;
     overflow-y: auto;
-    background: linear-gradient(135deg, rgba(255,184,217,0.10), rgba(201,184,255,0.08));
+    background: linear-gradient(135deg, rgba(255,184,217,0.11), rgba(201,184,255,0.09));
   }
   .task-item {
     display: flex;
@@ -113,6 +168,7 @@
   .task-dot.done {
     background: #A8E6CF;
     border-color: #A8E6CF;
+    box-shadow: 0 0 8px rgba(168,230,207,0.5);
   }
   .task-title.done {
     text-decoration: line-through;
@@ -132,6 +188,11 @@
 </head>
 <body>
 
+<div class="deco d1"></div>
+<div class="deco d2"></div>
+<div class="deco d3"></div>
+<div class="deco blob"></div>
+
 <div class="dashboard">
 
   <!-- 시계 -->
@@ -142,17 +203,22 @@
 
   <!-- 날씨 -->
   <div class="card weather-card">
-    <div class="weather-left">
-      <img class="weather-icon" id="weather-icon" src="" alt="weather" />
-      <div>
-        <div class="weather-temp" id="weather-temp">--°C</div>
-        <div class="weather-desc" id="weather-desc">불러오는 중...</div>
+    <div class="weather-top">
+      <div class="weather-left">
+        <img class="weather-icon" id="weather-icon" src="" alt="weather" />
+        <div>
+          <div class="weather-temp" id="weather-temp">--°C</div>
+          <div class="weather-desc" id="weather-desc">불러오는 중...</div>
+        </div>
+      </div>
+      <div class="weather-right">
+        <div class="weather-loc">서울 강동구 🌤️</div>
+        <div id="weather-feel">체감 --°C</div>
+        <div id="weather-humid">습도 --%</div>
       </div>
     </div>
-    <div class="weather-right">
-      <div class="weather-loc">서울 강동구 🌤️</div>
-      <div id="weather-feel">체감 --°C</div>
-      <div id="weather-humid">습도 --%</div>
+    <div class="weather-hourly" id="weather-hourly">
+      <div class="hour-item"><div class="hour-time">--</div><div class="hour-temp">--°</div></div>
     </div>
   </div>
 
@@ -194,7 +260,7 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // ===== 날씨 =====
+  // ===== 날씨(현재) =====
   function loadWeather() {
     var url = "https://api.openweathermap.org/data/2.5/weather?lat=" + LAT + "&lon=" + LON +
                "&appid=" + WEATHER_API_KEY + "&units=metric&lang=kr";
@@ -215,6 +281,37 @@
   }
   loadWeather();
   setInterval(loadWeather, 10 * 60 * 1000); // 10분마다 갱신
+
+  // ===== 날씨(시간별 예보, 3시간 간격 x 5개 = 약 15시간) =====
+  function loadHourlyForecast() {
+    var url = "https://api.openweathermap.org/data/2.5/forecast?lat=" + LAT + "&lon=" + LON +
+               "&appid=" + WEATHER_API_KEY + "&units=metric&lang=kr&cnt=5";
+    fetch(url)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (!data || !data.list) throw new Error('no data');
+        var container = document.getElementById('weather-hourly');
+        container.innerHTML = '';
+        data.list.forEach(function(item) {
+          var dt = new Date(item.dt * 1000);
+          var hh = String(dt.getHours()).padStart(2, '0') + '시';
+          var icon = item.weather[0].icon;
+          var temp = Math.round(item.main.temp);
+          var el = document.createElement('div');
+          el.className = 'hour-item';
+          el.innerHTML =
+            '<div class="hour-time">' + hh + '</div>' +
+            '<img class="hour-icon" src="https://openweathermap.org/img/wn/' + icon + '.png" alt="" />' +
+            '<div class="hour-temp">' + temp + '°</div>';
+          container.appendChild(el);
+        });
+      })
+      .catch(function(err) {
+        document.getElementById('weather-hourly').innerHTML = '<div class="empty-msg" style="padding:4px 0;">시간별 예보를 불러올 수 없어요</div>';
+      });
+  }
+  loadHourlyForecast();
+  setInterval(loadHourlyForecast, 10 * 60 * 1000); // 10분마다 갱신
 
   // ===== 할 일(구글 태스크) =====
   function loadTasks() {
