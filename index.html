@@ -62,24 +62,39 @@
       0 8px 24px -10px rgba(0,0,0,0.45);
   }
 
-  /* ===== 상단: 시계 + 날짜 ===== */
+  /* ===== 상단: 시계 + 날짜 (스택 + 뱃지형) ===== */
   .clock-card {
     text-align: center;
     flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     background: linear-gradient(135deg, rgba(201,184,255,0.20), rgba(255,184,217,0.13));
   }
   .clock-time {
-    font-size: 58px;
+    font-size: 64px;
     font-weight: 800;
     letter-spacing: 2px;
     color: #FFD9EC;
-    text-shadow: 0 0 20px rgba(255,184,217,0.45);
+    text-shadow: 0 0 24px rgba(255,184,217,0.45);
+  }
+  .clock-underline {
+    width: 64px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #FFD9EC, #C9B8FF);
   }
   .clock-date {
-    margin-top: 4px;
-    font-size: 17px;
-    color: #C9B8FF;
-    font-weight: 500;
+    display: inline-block;
+    font-size: 30px;
+    font-weight: 700;
+    color: #2b2240;
+    background: #C9B8FF;
+    padding: 8px 24px;
+    border-radius: 999px;
+    box-shadow: 0 0 14px rgba(201,184,255,0.35);
   }
 
   /* ===== 날씨 ===== */
@@ -198,6 +213,7 @@
   <!-- 시계 -->
   <div class="card clock-card">
     <div class="clock-time" id="clock">--:--</div>
+    <div class="clock-underline"></div>
     <div class="clock-date" id="dateline">-- --</div>
   </div>
 
