@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 귀여운 대시보드</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #1b1830 0%, #221c3a 45%, #251a30 100%);
+    color: #ECE8FF;
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Pretendard', sans-serif;
+    overflow: hidden;
+  }
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    padding: 18px;
+    gap: 14px;
+  }
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 16px 20px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.02) inset;
+  }
+
+  /* ===== 상단: 시계 + 날짜 ===== */
+  .clock-card {
+    text-align: center;
+    flex: 0 0 auto;
+    background: linear-gradient(135deg, rgba(201,184,255,0.18), rgba(255,184,217,0.12));
+  }
+  .clock-time {
+    font-size: 58px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #FFD9EC;
+    text-shadow: 0 0 18px rgba(255,184,217,0.35);
+  }
+  .clock-date {
+    margin-top: 4px;
+    font-size: 17px;
+    color: #C9B8FF;
+    font-weight: 500;
+  }
+
+  /* ===== 날씨 ===== */
+  .weather-card {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(168,230,207,0.16), rgba(201,184,255,0.10));
+  }
+  .weather-left { display:flex; align-items:center; gap:10px; }
+  .weather-icon { width: 54px; height: 54px; }
+  .weather-temp { font-size: 30px; font-weight: 800; color: #A8E6CF; }
+  .weather-desc { font-size: 13px; color: #CFE9DD; margin-top: 2px;}
+  .weather-right { text-align: right; font-size: 12px; color: #BDB3E6; line-height: 1.5; }
+  .weather-loc { font-size: 13px; font-weight: 700; color: #FFD9EC; }
+
+  /* ===== 캘린더 ===== */
+  .calendar-card {
+    flex: 1.5 1 auto;
+    overflow: hidden;
+    padding: 10px;
+    background: rgba(255,255,255,0.04);
+  }
+  .calendar-card iframe {
+    width: 100%; height: 100%;
+    border: none;
+    border-radius: 16px;
+    background: #fff;
+    filter: brightness(0.92) contrast(1.05);
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #C9B8FF;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== 할 일 ===== */
+  .tasks-card {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    background: linear-gradient(135deg, rgba(255,184,217,0.10), rgba(201,184,255,0.08));
+  }
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 6px;
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
+    font-size: 14px;
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-dot {
+    width: 16px; height: 16px;
+    border-radius: 6px;
+    flex: 0 0 auto;
+    border: 2px solid #C9B8FF;
+  }
+  .task-dot.done {
+    background: #A8E6CF;
+    border-color: #A8E6CF;
+  }
+  .task-title.done {
+    text-decoration: line-through;
+    color: #8C84B8;
+  }
+  .empty-msg, .error-msg {
+    font-size: 13px;
+    color: #8C84B8;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  /* 스크롤바 커스텀 */
+  .tasks-card::-webkit-scrollbar { width: 5px; }
+  .tasks-card::-webkit-scrollbar-thumb { background: rgba(201,184,255,0.4); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- 시계 -->
+  <div class="card clock-card">
+    <div class="clock-time" id="clock">--:--</div>
+    <div class="clock-date" id="dateline">-- --</div>
+  </div>
+
+  <!-- 날씨 -->
+  <div class="card weather-card">
+    <div class="weather-left">
+      <img class="weather-icon" id="weather-icon" src="" alt="weather" />
+      <div>
+        <div class="weather-temp" id="weather-temp">--°C</div>
+        <div class="weather-desc" id="weather-desc">불러오는 중...</div>
+      </div>
+    </div>
+    <div class="weather-right">
+      <div class="weather-loc">서울 강동구 🌤️</div>
+      <div id="weather-feel">체감 --°C</div>
+      <div id="weather-humid">습도 --%</div>
+    </div>
+  </div>
+
+  <!-- 캘린더 -->
+  <div class="card calendar-card" style="display:flex; flex-direction:column;">
+    <div class="section-title">📅 일정</div>
+    <iframe
+      src="https://calendar.google.com/calendar/embed?src=leyfaye%40gmail.com&ctz=Asia%2FSeoul&mode=AGENDA&showTitle=0&showNav=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0"
+      frameborder="0" scrolling="no"></iframe>
+  </div>
+
+  <!-- 할 일 -->
+  <div class="card tasks-card">
+    <div class="section-title">📝 할 일</div>
+    <div id="task-list">
+      <div class="empty-msg">불러오는 중...</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ===== 설정값 =====
+  var WEATHER_API_KEY = "9579e907b5c1ad474718c496a5d02073";
+  var LAT = 37.530, LON = 127.124;
+  var TASKS_EXEC_URL = "https://script.google.com/macros/s/AKfycbxyc953XzjBB9hg-PtFKj7zl5O3vr_3XN6kDbcEcjsa03vKzsAhLE3EDdWlJLJSUMCO/exec";
+
+  // ===== 시계 =====
+  function updateClock() {
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = hh + ':' + mm;
+
+    var days = ['일','월','화','수','목','금','토'];
+    var dateStr = now.getFullYear() + '년 ' + (now.getMonth()+1) + '월 ' + now.getDate() + '일 (' + days[now.getDay()] + ') 💜';
+    document.getElementById('dateline').textContent = dateStr;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ===== 날씨 =====
+  function loadWeather() {
+    var url = "https://api.openweathermap.org/data/2.5/weather?lat=" + LAT + "&lon=" + LON +
+               "&appid=" + WEATHER_API_KEY + "&units=metric&lang=kr";
+    fetch(url)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (!data || !data.main) throw new Error('no data');
+        document.getElementById('weather-temp').textContent = Math.round(data.main.temp) + '°C';
+        document.getElementById('weather-desc').textContent = data.weather[0].description;
+        document.getElementById('weather-feel').textContent = '체감 ' + Math.round(data.main.feels_like) + '°C';
+        document.getElementById('weather-humid').textContent = '습도 ' + data.main.humidity + '%';
+        var icon = data.weather[0].icon;
+        document.getElementById('weather-icon').src = 'https://openweathermap.org/img/wn/' + icon + '@2x.png';
+      })
+      .catch(function(err) {
+        document.getElementById('weather-desc').textContent = '날씨를 불러올 수 없어요 (키 활성화 대기중일 수 있어요)';
+      });
+  }
+  loadWeather();
+  setInterval(loadWeather, 10 * 60 * 1000); // 10분마다 갱신
+
+  // ===== 할 일(구글 태스크) =====
+  function loadTasks() {
+    fetch(TASKS_EXEC_URL)
+      .then(function(res) { return res.json(); })
+      .then(function(items) {
+        var container = document.getElementById('task-list');
+        container.innerHTML = '';
+        if (!items || items.length === 0) {
+          container.innerHTML = '<div class="empty-msg">할 일이 없어요 🎉</div>';
+          return;
+        }
+        items.forEach(function(task) {
+          if (!task.title) return;
+          var done = task.status === 'completed';
+          var row = document.createElement('div');
+          row.className = 'task-item';
+          row.innerHTML =
+            '<div class="task-dot ' + (done ? 'done' : '') + '"></div>' +
+            '<div class="task-title ' + (done ? 'done' : '') + '">' + task.title + '</div>';
+          container.appendChild(row);
+        });
+      })
+      .catch(function(err) {
+        document.getElementById('task-list').innerHTML = '<div class="error-msg">할 일을 불러올 수 없어요 😢</div>';
+      });
+  }
+  loadTasks();
+  setInterval(loadTasks, 5 * 60 * 1000); // 5분마다 갱신
+</script>
+
+</body>
+</html>
